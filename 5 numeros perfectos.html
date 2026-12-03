@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los 5 Primeros Números Perfectos</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 2rem; background-color: #f9fafb; color: #111827; }
+        h1 { color: #1d4ed8; }
+        ul { list-style-type: none; padding: 0; max-width: 400px; }
+        li { background: #ffffff; margin: 0.5rem 0; padding: 1rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); font-size: 1.1rem; }
+        span { font-weight: bold; color: #059669; }
+    </style>
+</head>
+<body>
+    <h1>Los 5 Primeros Números Perfectos</h1>
+    <ul id="lista-perfectos"></ul>
+
+    <script>
+        function esPrimo(num) {
+            if (num <= 1) return false;
+            for (let i = 2; i <= Math.sqrt(num); i++) {
+                if (num % i === 0) return false;
+            }
+            return true;
+        }
+
+        const lista = document.getElementById('lista-perfectos');
+        let encontrados = 0;
+        let p = 2;
+
+        while (encontrados < 5) {
+            const mersenne = Math.pow(2, p) - 1;
+            if (esPrimo(mersenne)) {
+                const numeroPerfecto = Math.pow(2, p - 1) * mersenne;
+                encontrados++;
+                const li = document.createElement('li');
+                li.innerHTML = `#${encontrados}: <span>${numeroPerfecto.toLocaleString('es-ES')}</span>`;
+                lista.appendChild(li);
+            }
+            p++;
+        }
+    </script>
+</body>
+</html>
